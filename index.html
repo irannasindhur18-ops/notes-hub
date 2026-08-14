@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karnataka Smart Notes | ?????????? ??????</title>
+  
+  <!-- Modern Fonts & Vector Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       1. AUTHENTICATION, REGISTRATION & OTP MODAL
+       ========================================== -->
+  <div id="authOverlay" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h2>NammaNotes <span class="badge-state">KA</span></h2>
+        <p class="auth-sub" data-i18n="authSub">Karnataka's Verified Student Learning Platform</p>
+      </div>
+
+      <!-- Auth Switcher -->
+      <div class="auth-tabs">
+        <button id="tabRegisterBtn" class="auth-tab-btn active" onclick="switchAuthTab('register')" data-i18n="tabRegister">Register</button>
+        <button id="tabLoginBtn" class="auth-tab-btn" onclick="switchAuthTab('login')" data-i18n="tabLogin">Login</button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registrationForm" class="auth-form">
+        
+        <!-- Profile Picture Picker -->
+        <div class="avatar-upload-section">
+          <div class="avatar-preview-box" id="avatarPreviewBox">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <label for="profilePhotoInput" class="avatar-upload-btn" data-i18n="uploadPhoto">
+            <i class="fa-solid fa-upload"></i> Upload Photo
+          </label>
+          <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
+        </div>
+
+        <div class="form-group">
+          <label data-i18n="fullName">Full Name *</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="regName" placeholder="e.g., Basavaraj Patil" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label data-i18n="email">Email Address *</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="regEmail" placeholder="name@domain.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="mobile">Mobile (OTP Verified) *</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" id="regPhone" placeholder="10-digit mobile" maxlength="10" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label data-i18n="district">Karnataka District *</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-location-dot"></i>
+              <select id="regDistrict" required>
+                <option value="">Select District</option>
+                <option value="Bengaluru Urban">Bengaluru Urban</option>
+                <option value="Bengaluru Rural">Bengaluru Rural</option>
+                <option value="Belagavi">Belagavi</option>
+                <option value="Ballari">Ballari</option>
+                <option value="Bidar">Bidar</option>
+                <option value="Bagalkote">Bagalkote</option>
+                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                <option value="Dakshina Kannada">Dakshina Kannada</option>
+                <option value="Davanagere">Davanagere</option>
+                <option value="Dharwad">Dharwad</option>
+                <option value="Kalaburagi">Kalaburagi</option>
+                <option value="Hassan">Hassan</option>
+                <option value="Mysuru">Mysuru</option>
+                <option value="Shivamogga">Shivamogga</option>
+                <option value="Tumakuru">Tumakuru</option>
+                <option value="Udupi">Udupi</option>
+                <option value="Uttara Kannada">Uttara Kannada</option>
+                <option value="Vijayapura">Vijayapura</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="targetExam">Target Exam *</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-bullseye"></i>
+              <select id="regTargetExam" required>
+                <option value="KCET">KCET (Engineering/Agri)</option>
+                <option value="2nd PUC">2nd PUC (Board Exam)</option>
+                <option value="1st PUC">1st PUC</option>
+                <option value="KPSC">KPSC (FDA/SDA/KAS)</option>
+                <option value="SSLC">SSLC (Class 10)</option>
+                <option value="Other">General / Degree</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label data-i18n="college">College / Institution</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-school"></i>
+              <input type="text" id="regCollege" placeholder="e.g., Expert PU College" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="role">Account Role *</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-shield-halved"></i>
+              <select id="regRole" required>
+                <option value="student">Student / ??????????</option>
+                <option value="admin">Administrator / ????????</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary-auth">
+          <span data-i18n="btnSendOtp">Verify Mobile & Request OTP</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form hidden">
+        <div class="form-group">
+          <label data-i18n="registeredEmailOrPhone">Registered Email or Phone</label>
+          <div class="input-icon-wrap">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="text" id="loginIdentifier" placeholder="Email or 10-digit mobile" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary-auth">
+          <span data-i18n="btnLogin">Request Login OTP</span>
+          <i class="fa-solid fa-key"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OTP Verification Modal Dialog -->
+  <div id="otpModal" class="modal-backdrop hidden">
+    <div class="modal-window otp-dialog">
+      <div class="modal-header">
+        <h3 data-i18n="otpVerification">Mobile OTP Verification</h3>
+        <button onclick="closeOtpModal()" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="small-text" id="otpInstruction">Enter the 6-digit verification code sent to your phone & email.</p>
+        
+        <!-- Live Simulated OTP Alert -->
+        <div class="otp-simulation-alert">
+          <span>Simulation SMS Gateway:</span>
+          <strong id="simulatedOtpCode">------</strong>
+        </div>
+
+        <div class="otp-input-boxes">
+          <input type="text" maxlength="6" id="otpEnteredInput" placeholder="Enter 6-digit OTP" required />
+        </div>
+        <button type="button" class="btn-submit" onclick="verifyAndCompleteAuth()" data-i18n="btnConfirmOtp">
+          Confirm OTP & Enter Platform
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. MAIN APPLICATION PLATFORM
+       ========================================== -->
+  <div id="appContainer" class="hidden">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-container">
+        <div class="brand">
+          <div class="brand-avatar-box" id="headerUserAvatar">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h1 class="logo-title">NammaNotes <span class="badge-state">KA</span></h1>
+            <p class="logo-sub" id="headerWelcome">Welcome, Student</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <span id="roleIndicator" class="badge-role user"><i class="fa-solid fa-user"></i> Student</span>
+
+          <!-- Language Switcher -->
+          <button id="langToggleBtn" class="pill-btn lang-btn" title="Toggle Language">
+            <i class="fa-solid fa-language"></i> <span id="currentLangLabel">?????</span>
+          </button>
+          
+          <!-- User Karma Points -->
+          <div class="user-quick-stats">
+            <span class="stat-item points" title="Karma Points">
+              <i class="fa-solid fa-coins"></i> <strong id="userPoints">0</strong> pts
+            </span>
+          </div>
+
+          <!-- Sign Out -->
+          <button class="icon-btn-logout" onclick="logoutUser()" title="Sign Out">
+            <i class="fa-solid fa-power-off"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Tabs -->
+    <main class="app-main">
+
+      <!-- TAB 1: EXPLORE & STUDY FEED -->
+      <section id="feedTab" class="tab-content active">
+        
+        <!-- Exam Pills -->
+        <div class="exam-pills-bar">
+          <button class="exam-pill active" data-exam="ALL">?? <span data-i18n="allNotes">All Notes</span></button>
+          <button class="exam-pill" data-exam="KCET">? KCET</button>
+          <button class="exam-pill" data-exam="2nd PUC">?? 2nd PUC</button>
+          <button class="exam-pill" data-exam="1st PUC">?? 1st PUC</button>
+          <button class="exam-pill" data-exam="KPSC">??? KPSC (FDA/SDA)</button>
+          <button class="exam-pill" data-exam="SSLC">?? SSLC</button>
+        </div>
+
+        <!-- Search & Sort Controls -->
+        <div class="feed-controls">
+          <div class="search-input-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="feedSearchInput" placeholder="Search by note title, subject, chapter..." />
+          </div>
+          
+          <div class="sort-wrapper">
+            <select id="feedSortSelect">
+              <option value="latest">?? Latest</option>
+              <option value="likes">?? Most Helpful</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Notes Grid Output (Zero Preloaded Dummy Data) -->
+        <div id="notesContainer" class="notes-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- TAB 2: UPLOAD NOTE & AI AUTO-SUMMARIZER -->
+      <section id="uploadTab" class="tab-content">
+        <div class="form-container card-panel">
+          <div class="form-header">
+            <h2><i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="uploadNotesTitle">Share Study Notes</span></h2>
+            <p data-i18n="uploadNotesSubtitle">Publish study material and use our AI Summarizer to automatically condense formulas.</p>
+          </div>
+
+          <form id="noteUploadForm">
+            <div class="form-group">
+              <label data-i18n="noteTitle">Note Title *</label>
+              <input type="text" id="noteTitle" placeholder="e.g., KCET Physics - Ray Optics Formulas" required />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label data-i18n="targetExam">Exam Category *</label>
+                <select id="noteExam" required>
+                  <option value="KCET">KCET</option>
+                  <option value="2nd PUC">2nd PUC</option>
+                  <option value="1st PUC">1st PUC</option>
+                  <option value="KPSC">KPSC (FDA/SDA/KAS)</option>
+                  <option value="SSLC">SSLC</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label data-i18n="subject">Subject *</label>
+                <input type="text" id="noteSubject" placeholder="e.g., Physics, History, Math" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label data-i18n="chapter">Chapter / Topic *</label>
+                <input type="text" id="noteChapter" placeholder="e.g., Electrostatics" required />
+              </div>
+
+              <div class="form-group">
+                <label data-i18n="language">Medium of Notes</label>
+                <select id="noteLanguage">
+                  <option value="English">English</option>
+                  <option value="Kannada">Kannada (?????)</option>
+                  <option value="Bilingual">Bilingual (Kannada + English)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="format">Format</label>
+              <div class="format-options">
+                <label><input type="radio" name="noteFormat" value="PDF" checked /> ?? PDF Doc</label>
+                <label><input type="radio" name="noteFormat" value="Image" /> ??? Scan / Image</label>
+                <label><input type="radio" name="noteFormat" value="Text" /> ?? Text Summary</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="flex-between">
+                <label data-i18n="noteContent">Full Notes / Content *</label>
+                <!-- AI Summarize Action -->
+                <button type="button" class="btn-ai-sparkle" onclick="runAiSummarizer()">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> AI Auto-Summarizer
+                </button>
+              </div>
+              <textarea id="noteContent" rows="5" placeholder="Type or paste your formulas, notes, or chapter overview here..." required></textarea>
+            </div>
+
+            <!-- AI Summary Box Output -->
+            <div id="aiSummaryBox" class="ai-summary-container hidden">
+              <div class="ai-header">
+                <i class="fa-solid fa-robot"></i> <strong>AI Generated Rapid Revision Summary</strong>
+              </div>
+              <p id="aiSummaryText" class="ai-text"></p>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="resourceLink">Google Drive / File URL (Optional)</label>
+              <input type="url" id="noteLink" placeholder="https://drive.google.com/..." />
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <i class="fa-solid fa-paper-plane"></i> <span data-i18n="btnPublish">Publish Note (+25 Karma Points)</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: STUDY TOOLS (AI AUDIO READER & FLASHCARDS) -->
+      <section id="studyTab" class="tab-content">
+        <div class="study-hub">
+          
+          <!-- AI Audio Reader / Speech Synth Tool -->
+          <div class="card-panel ai-reader-card">
+            <div class="panel-title">
+              <i class="fa-solid fa-volume-high text-primary"></i>
+              <h3 data-i18n="aiVoiceReader">AI Voice Note Reader (????? & English)</h3>
+            </div>
+            <p class="small-text" data-i18n="aiVoiceSub">Paste text or select any note below to listen to it read aloud hands-free.</p>
+            
+            <textarea id="aiSpeechInput" rows="3" placeholder="Type or paste text in Kannada or English to listen..."></textarea>
+            
+            <div class="audio-controls">
+              <button class="btn-primary-sm" onclick="playAiSpeech()"><i class="fa-solid fa-play"></i> Read Aloud</button>
+              <button class="btn-outline-sm" onclick="stopAiSpeech()"><i class="fa-solid fa-stop"></i> Stop</button>
+            </div>
+          </div>
+
+          <!-- Flashcard Deck Maker -->
+          <div class="card-panel">
+            <div class="panel-title">
+              <i class="fa-solid fa-plus-circle text-primary"></i>
+              <h3 data-i18n="createFlashcard">Create Revision Flashcard</h3>
+            </div>
+            <form id="createFlashcardForm" class="flashcard-create-form">
+              <div class="form-row-2">
+                <input type="text" id="fcCategory" placeholder="Subject (e.g., KCET Chemistry)" required />
+                <input type="text" id="fcQuestion" placeholder="Formula or Question" required />
+              </div>
+              <textarea id="fcAnswer" rows="2" placeholder="Answer / Formula Derivation" required></textarea>
+              <button type="submit" class="btn-primary-sm">+ Add to Flashcard Deck</button>
+            </form>
+          </div>
+
+          <!-- Flashcard Viewer -->
+          <div class="card-panel flashcards-wrapper">
+            <div class="panel-title">
+              <i class="fa-solid fa-clone text-primary"></i>
+              <h3 data-i18n="studyDeck">Interactive Flashcard Deck</h3>
+            </div>
+            
+            <div class="flashcard-box" id="flashcardElement" onclick="flipCard()">
+              <div class="card-inner" id="flashcardInner">
+                <div class="card-front">
+                  <span class="tag-meta" id="flashcardCategory">No Cards</span>
+                  <p id="flashcardQuestion">Add cards using the creator above!</p>
+                  <span class="tap-hint"><i class="fa-solid fa-hand-pointer"></i> Tap to flip</span>
+                </div>
+                <div class="card-back">
+                  <span class="tag-meta">Answer</span>
+                  <p id="flashcardAnswer">Answers will appear here.</p>
+                  <span class="tap-hint"><i class="fa-solid fa-rotate"></i> Tap to view question</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard-controls">
+              <button class="btn-outline-sm" onclick="prevCard()"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+              <span id="flashcardProgress">0 / 0</span>
+              <button class="btn-outline-sm" onclick="nextCard()">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFILE -->
+      <section id="profileTab" class="tab-content">
+        <div class="profile-layout">
+          <div class="card-panel profile-card">
+            <div class="avatar-circle-large" id="profAvatarDisplay">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h2 id="profName">Student Name</h2>
+            <p class="text-muted" id="profDetails">Target Exam • District</p>
+            <p class="text-muted small-text" id="profContact">Phone: Verified • Email: Verified</p>
+
+            <div class="profile-stats-grid">
+              <div class="pstat">
+                <h4 id="profNotesCount">0</h4>
+                <span data-i18n="notesUploaded">Notes Uploaded</span>
+              </div>
+              <div class="pstat">
+                <h4 id="profKarmaCount">0</h4>
+                <span data-i18n="karmaPoints">Karma Points</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Note Detail & AI Reader Modal -->
+    <div id="noteModal" class="modal-backdrop hidden">
+      <div class="modal-window">
+        <div class="modal-header">
+          <h3 id="modalNoteTitle">Note Detail</h3>
+          <button onclick="closeModal()" class="modal-close-btn">&times;</button>
+        </div>
+        <div class="modal-body" id="modalNoteBody"></div>
+        <div class="modal-footer">
+          <div class="comments-section">
+            <h4><span data-i18n="discussion">Peer Doubts</span> (<span id="modalCommentCount">0</span>)</h4>
+            <div id="modalCommentsList" class="comments-list"></div>
+            <form id="modalCommentForm" class="comment-form">
+              <input type="text" id="modalCommentInput" placeholder="Ask a doubt or write feedback..." required />
+              <button type="submit" class="btn-primary-sm">Reply</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="feedTab">
+        <i class="fa-solid fa-compass"></i>
+        <span data-i18n="navFeed">Feed</span>
+      </button>
+      <button class="nav-item" data-tab="uploadTab">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span data-i18n="navUpload">Upload</span>
+      </button>
+      <button class="nav-item" data-tab="studyTab">
+        <i class="fa-solid fa-brain"></i>
+        <span data-i18n="navStudy">Study AI</span>
+      </button>
+      <button class="nav-item" data-tab="profileTab">
+        <i class="fa-solid fa-user"></i>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
